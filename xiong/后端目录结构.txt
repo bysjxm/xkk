@@ -1,0 +1,108 @@
+travel/ #项目根目录
+├─ src/
+│  ├─ main/
+│  │  ├─ java/
+│  │  │  └─ com/
+│  │  │     └─ xiong/
+│  │  │        └─ travel/
+│  │  │           ├─ common/                # 公共工具类与统一响应
+│  │  │           │  ├─ PageUtils.java      # 分页工具（创建分页对象、封装结果）
+│  │  │           │  └─ Result.java         # 统一响应结果（状态码、消息、数据）
+│  │  │           ├─ config/                # 配置类
+│  │  │           │  ├─ AuthInterceptor.java  # 认证拦截器（验证Token、提取用户信息）
+│  │  │           │  ├─ CorsConfig.java      # 跨域配置（允许前端跨域访问）
+│  │  │           │  ├─ GlobalExceptionHandler.java   # 全局异常处理器（统一捕获异常）
+│  │  │           │  ├─ InterceptorConfig.java   # 拦截器注册（指定拦截路径、排除公开接口）
+│  │  │           │  ├─ MybatisPlusConfig.java   # MyBatis-Plus配置（注册分页插件）
+│  │  │           │  └─ MyMetaObjectHandler.java   # 自动填充处理器（填充创建/更新时间）
+│  │  │           ├─ controller/            # 控制器（API接口入口）
+│  │  │           │  ├─ CategoryController.java    # 分类模块（列表、详情查询）
+│  │  │           │  ├─ CollectionController.java   # 收藏模块（收藏/取消、状态查询）
+│  │  │           │  ├─ CommentController.java   # 评论模块（发表/删除、点赞、列表）
+│  │  │           │  ├─ FollowController.java    # 关注模块（关注/取消、统计关注数）
+│  │  │           │  ├─ LikeController.java    # 点赞模块（点赞/取消、状态查询）
+│  │  │           │  ├─ TravelStrategyController.java    # 攻略模块（CRUD、热门查询）
+│  │  │           │  ├─ UserController.java    # 用户模块（登录、注册、信息修改）
+│  │  │           │  └─ UserHomeController.java    # 个人主页模块（数据查询、背景图上传）
+│  │  │           ├─ dto/                   # 数据传输对象
+│  │  │           │  ├─ request/            # 请求DTO（接收前端参数）
+│  │  │           │  │  ├─ CollectionOperateReqDTO.java    # 收藏操作（攻略ID）
+│  │  │           │  │  ├─ CommentLikeReqDTO.java   # 评论点赞（评论ID）
+│  │  │           │  │  ├─ CommentPublishReqDTO.java    # 发表评论（攻略ID、内容、父评论ID）
+│  │  │           │  │  ├─ FollowOperateReqDTO.java   # 关注操作（目标用户ID）
+│  │  │           │  │  ├─ LikeOperateReqDTO.java    # 点赞操作（攻略ID）
+│  │  │           │  │  └─ StrategyReqDTO.java    # 攻略创建/更新（标题、内容、分类ID等）
+│  │  │           │  ├─ CommentPageQueryDTO.java     # 评论分页查询（攻略ID、页码、排序）
+│  │  │           │  ├─ PageDTO.java            # 通用分页（页码、每页条数）
+│  │  │           │  ├─ StrategyPageQueryDTO.java    # 攻略分页查询（分类、关键词、排序）
+│  │  │           │  └─ UserHomeQueryDTO.java    # 个人主页查询（目标用户ID、三类分页参数）
+│  │  │           ├─ entity/                # 实体类（映射数据库表）
+│  │  │           │  ├─ Category.java         # 分类表（ID、名称、描述、排序）
+│  │  │           │  ├─ Collection.java     # 收藏表（ID、攻略ID、用户ID、时间）
+│  │  │           │  ├─ Comment.java        # 评论表（ID、攻略ID、用户ID、内容、点赞数）
+│  │  │           │  ├─ Follow.java         # 关注表（ID、关注者ID、被关注者ID、时间）
+│  │  │           │  ├─ Like.java           # 点赞表（ID、攻略ID、用户ID、时间）
+│  │  │           │  ├─ StrategyCategory.java # 攻略-分类关联表（多对多中间表）
+│  │  │           │  ├─ TravelStrategy.java # 攻略表（标题、内容、浏览量、点赞数等）
+│  │  │           │  └─ User.java           # 用户表（ID、用户名、加密密码、头像、状态）
+│  │  │           ├─ mapper/                # Mapper接口（数据库操作）
+│  │  │           │  ├─ CategoryMapper.java      # 分类Mapper（CRUD）
+│  │  │           │  ├─ CollectionMapper.java     # 收藏Mapper（CRUD）
+│  │  │           │  ├─ CommentMapper.java    # 评论Mapper（CRUD）
+│  │  │           │  ├─ FollowMapper.java     # 关注Mapper（CRUD）
+│  │  │           │  ├─ LikeMapper.java     # 点赞Mapper（CRUD）
+│  │  │           │  ├─ StrategyCategoryMapper.java    # 攻略-分类关联Mapper（CRUD）
+│  │  │           │  ├─ TravelStrategyMapper.java     # 攻略Mapper（CRUD+自定义热门查询）
+│  │  │           │  └─ UserMapper.java    # 用户Mapper（CRUD）
+│  │  │           ├─ service/              # 服务接口
+│  │  │           │  ├─ CategoryService.java    # 分类服务（列表、详情）
+│  │  │           │  ├─ CollectionService.java    # 收藏服务（收藏/取消、状态查询）
+│  │  │           │  ├─ CommentService.java   # 评论服务（发表/删除、点赞）
+│  │  │           │  ├─ FollowService.java    # 关注服务（关注/取消、统计）
+│  │  │           │  ├─ LikeService.java    # 点赞服务（点赞/取消、状态查询）
+│  │  │           │  ├─ TravelStrategyService.java   # 攻略服务（CRUD、热门查询）
+│  │  │           │  ├─ UserHomeService.java    # 个人主页服务（数据聚合、背景图上传）
+│  │  │           │  └─ UserService.java   # 用户服务（登录、注册、登出）
+│  │  │           ├─ service/Impl/         # 服务实现类
+│  │  │           │  ├─ CategoryServiceImpl.java   # 分类服务实现
+│  │  │           │  ├─ CollectionServiceImpl.java   # 收藏服务实现（事务保证）
+│  │  │           │  ├─ CommentServiceImpl.java   # 评论服务实现（Redis防重复点赞）
+│  │  │           │  ├─ FollowServiceImpl.java   # 关注服务实现（防重复关注）
+│  │  │           │  ├─ LikeServiceImpl.java   # 点赞服务实现（事务保证）
+│  │  │           │  ├─ TravelStrategyServiceImpl.java    # 攻略服务实现（Redis缓存热门）
+│  │  │           │  ├─ UserHomeServiceImpl.java    # 个人主页服务实现（数据聚合）
+│  │  │           │  └─ UserServiceImpl.java    # 用户服务实现（JWT、密码加密）
+│  │  │           ├─ util/                 # 工具类
+│  │  │           │  ├─ FileUploadUtils.java    # 文件上传（图片校验、存储）
+│  │  │           │  ├─ JwtUtils.java      # JWT工具（生成、解析、验证Token）
+│  │  │           │  ├─ PasswordUtils.java   # 密码工具（BCrypt加密、验证）
+│  │  │           │  └─ RedisUtils.java      # Redis工具（黑名单、缓存、计数）
+│  │  │           ├─ vo/                   # 视图对象（返回前端数据封装）
+│  │  │           │  ├─ CommentVO.java     # 评论VO（含用户、父评论信息）
+│  │  │           │  ├─ UserHomeVO.java    # 个人主页VO（用户信息+攻略列表）
+│  │  │           │  └─ UserRelationVO.java    # 粉丝/关注列表VO（用户信息、操作状态）
+│  │  │           └─ TravelApplication.java     # 项目启动类
+│  │  └─ resources/                        # 资源目录
+│  │     ├─ mappers/                       # Mapper映射文件
+│  │     │  ├─ CategoryMapper.xml          # 分类Mapper映射（无自定义SQL）
+│  │     │  ├─ CollectionMapper.xml        # 收藏Mapper映射（无自定义SQL）
+│  │     │  ├─ CommentMapper.xml           # 评论Mapper映射（无自定义SQL）
+│  │     │  ├─ FollowMapper.xml            # 关注Mapper映射（无自定义SQL）
+│  │     │  ├─ LikeMapper.xml              # 点赞Mapper映射（无自定义SQL）
+│  │     │  ├─ StrategyCategoryMapper.xml   # 攻略-分类关联Mapper映射（无自定义SQL）
+│  │     │  ├─ TravelStrategyMapper.xml      # 攻略Mapper映射（自定义热门查询SQL）
+│  │     │  └─ UserMapper.xml                # 用户Mapper映射（无自定义SQL）
+│  │     ├─ application.yml                # 核心配置（数据库、Redis、JWT等）
+│  │     ├─ static/                        # 静态资源（默认空，前端可访问的静态文件）
+│  │     ├─ templates/                     # 模板文件（默认空，若用模板引擎可添加）
+│  │     └─ banner.txt                               # Spring Boot启动Banner（自定义启动图案）
+│  └─ test/                                # 测试目录（默认空，可添加单元测试类）
+├─ target/                                 # 编译输出目录（自动生成）
+├─ upload/                                 # 文件上传存储目录（本地开发用）
+│  ├─ avatar/                              # 用户头像存储
+│  ├─ background/                          # 个人主页背景图存储
+│  ├─ banner/                          # 前端首页轮播图存储
+│  └─ strategy/                            # 攻略封面图存储
+├─ .gitignore                              # Git忽略配置（忽略编译文件、日志等）
+├─ HELP.md                                 # 项目帮助文档(忽略)
+└─ pom.xml                                 # Maven依赖配置（Spring Boot、MyBatis-Plus等）

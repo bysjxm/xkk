@@ -1,0 +1,130 @@
+// CSS变量定义 - 支持主题切换
+:root {
+  // 颜色变量
+  --primary: #409eff;
+  --primary-light: #ecf5ff;
+  --success: #67c23a;
+  --error: #f56c6c;
+  --warning: #e6a23c;
+  --info: #909399;
+  --text: #333;
+  --text-secondary: #666;
+  --text-placeholder: #999;
+  --border: #dcdfe6;
+  --background: #f5f5f5;
+  --card-background: #fff;
+  --text-light: #999;
+  --sidebar-bg: #fff;
+  --header-bg: #fff;
+  --footer-bg: #fff;
+
+  // 尺寸变量
+  --container-max-width: 1200px;
+  --card-radius: 8px;
+  --btn-radius: 4px;
+  --form-control-radius: 4px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  // 字体变量
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  // 间距变量
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  // 动画变量
+  --transition-fast: 0.2s;
+  --transition-normal: 0.3s;
+  --transition-slow: 0.5s;
+
+  // 布局变量
+  --header-height: 64px;
+  --sidebar-width: 200px;
+  --sidebar-collapsed-width: 64px;
+  --content-padding: 40px;
+  --content-padding-md: 30px;
+  --content-padding-sm: 20px;
+  --content-padding-xs: 16px;
+}
+
+// 深色主题变量覆盖
+.theme-dark {
+  --primary: #3a8ee6;
+  --primary-light: #2d3748;
+  --success: #52c41a;
+  --error: #f5222d;
+  --warning: #faad14;
+  --info: #8c8c8c;
+  --text: #e8e8e8;
+  --text-secondary: #b0b0b0;
+  --text-placeholder: #6b7280;
+  --border: #4a5568;
+  --background: #1a202c;
+  --card-background: #2d3748;
+  --text-light: #a0aec0;
+  --sidebar-bg: #2d3748;
+  --header-bg: #2d3748;
+  --footer-bg: #2d3748;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+// SCSS变量映射（向后兼容）
+$primary-color: var(--primary);
+$primary-light-color: var(--primary-light);
+$success-color: var(--success);
+$error-color: var(--error);
+$warning-color: var(--warning);
+$info-color: var(--info);
+$text-color: var(--text);
+$text-secondary-color: var(--text-secondary);
+$text-placeholder-color: var(--text-placeholder);
+$border-color: var(--border);
+$background-color: var(--background);
+$card-background-color: var(--card-background);
+$text-light-color: var(--text-light);
+
+$container-max-width: var(--container-max-width);
+$card-radius: var(--card-radius);
+$btn-radius: var(--btn-radius);
+$form-control-radius: var(--form-control-radius);
+$shadow-sm: var(--shadow-sm);
+$shadow-md: var(--shadow-md);
+
+$font-size-xs: var(--font-size-xs);
+$font-size-sm: var(--font-size-sm);
+$font-size-md: var(--font-size-md);
+$font-size-lg: var(--font-size-lg);
+$font-size-xl: var(--font-size-xl);
+$font-weight-normal: var(--font-weight-normal);
+$font-weight-medium: var(--font-weight-medium);
+$font-weight-bold: var(--font-weight-bold);
+
+$spacing-xs: var(--spacing-xs);
+$spacing-sm: var(--spacing-sm);
+$spacing-md: var(--spacing-md);
+$spacing-lg: var(--spacing-lg);
+$spacing-xl: var(--spacing-xl);
+
+$transition-fast: var(--transition-fast);
+$transition-normal: var(--transition-normal);
+$transition-slow: var(--transition-slow);
+
+$header-height: var(--header-height);
+$sidebar-width: var(--sidebar-width);
+$sidebar-collapsed-width: var(--sidebar-collapsed-width);
+$content-padding: var(--content-padding);
+$content-padding-md: var(--content-padding-md);
+$content-padding-sm: var(--content-padding-sm);
+$content-padding-xs: var(--content-padding-xs);

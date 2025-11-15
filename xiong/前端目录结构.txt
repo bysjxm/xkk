@@ -1,0 +1,97 @@
+travel/
+│   └── node_modules   # 存放下载的依赖包
+├── public/
+│   │   ├── logo.png  # 自定义系统图标
+│   └── favicon.ico   # 原系统图标
+├── src/
+│   ├── api/
+│   │   ├── request.ts          # Axios请求配置
+│   │   ├── user.ts             # 用户相关接口
+│   │   ├── category.ts         # 分类相关接口
+│   │   ├── strategy.ts         # 攻略相关接口
+│   │   ├── like.ts             # 点赞相关接口
+│   │   ├── collection.ts       # 收藏相关接口
+│   │   ├── comment.ts          # 评论相关接口
+│   │   └── follow.ts           # 关注相关接口
+│   ├── assets/
+│   │   ├── images/    #静态资源图片
+│   │       ├── login.jpg     # 登录页使用  
+│   │       └── register.jpg  # 注册页使用
+│   │   └── styles/
+│   │       ├── global.scss     # 全局样式
+│   │       └── variables.scss  # SCSS变量
+│   ├── components/
+│   │   ├── common/
+│   │   │   ├── Sidebar.vue      # 侧边栏组件
+│   │   │   ├── Header.vue      # 头部组件
+│   │   │   ├── Footer.vue       # 底部组件
+│   │   │   ├── Pagination.vue    # 分页组件
+│   │   │   └── ImageUpload.vue   # 图片上传组件
+│   │   ├── strategy/
+│   │   │   ├── StrategyCard.vue    # 攻略卡片组件
+│   │   │   ├── StrategyFilter.vue  # 攻略筛选组件
+│   │   │   └── StrategyEditor.vue  # 攻略编辑器组件
+│   │   ├── comment/
+│   │   │   ├── CommentList.vue    # 评论列表组件
+│   │   │   └── CommentItem.vue    # 评论项组件
+│   │   └── user/
+│   │       ├── UserHomeHeader.vue    # 个人主页头部组件
+│   │       ├── FollowItem.vue    # 关注/粉丝项组件
+│   │       ├── LoginForm.vue     # 登录表单组件
+│   │       └── RegisterForm.vue  # 注册表单组件
+│   ├── composables/
+│   │   ├── useTheme.ts              # 主题管理
+│   │   ├── useAuth.ts              # 认证相关组合式API
+│   │   ├── usePagination.ts     # 分页相关组合式API
+│   │   └── useMessage.ts      # 消息提示组合式API
+│   ├── router/
+│   │   ├── index.ts           # 路由配置
+│   │   └── guard.ts           # 路由守卫
+│   ├── store/
+│   │   ├── index.ts           # Pinia入口
+│   │   └── modules/
+│   │       ├── userStore.ts       # 用户状态管理
+│   │       ├── strategyStore.ts   # 攻略状态管理
+│   │       └── categoryStore.ts   # 分类状态管理
+│   ├── types/
+│   │   ├── common.ts          # 通用类型
+│   │   ├── user.ts            # 用户相关类型
+│   │   ├── category.ts        # 分类相关类型
+│   │   ├── strategy.ts        # 攻略相关类型
+│   │   ├── comment.ts         # 评论相关类型
+│   │   └── follow.ts          # 关注相关类型
+│   ├── utils/
+│   │   ├── auth.ts            # 认证工具
+│   │   ├── format.ts          # 格式化工具
+│   │   └── validator.ts       # 验证工具
+│   ├── views/
+│   │   ├── HomeView.vue       # 首页
+│   │   ├── LoginView.vue      # 登录页
+│   │   ├── RegisterView.vue   # 注册页
+│   │   ├── strategy/
+│   │   │   ├── FollowedStrategiesView.vue     # 关注的人的攻略列表页(关注)
+│   │   │   ├── StrategyListView.vue     # 攻略列表页(发现)
+│   │   │   ├── StrategyDetailView.vue   # 攻略详情页
+│   │   │   ├── StrategyCreateView.vue  # 攻略创建页
+│   │   │   └── StrategyEditView.vue    # 攻略编辑页
+│   │   └── user/
+│   │       ├── UserHomeView.vue    # 个人主页
+│   │       ├── UserProfileView.vue   # 个人资料编辑页
+│   │       ├── UserLikesView.vue     # 我的点赞页
+│   │       ├── UserStrategiesView.vue   # 我的攻略页
+│   │       ├── UserCollectionsView.vue  # 我的收藏页
+│   │       ├── FollowView.vue   # 我的关注页
+│   │       └── FanView.vue      # 我的粉丝页
+│   ├── App.vue             # 根组件
+│   ├── main.ts             # 入口文件
+│   └── env.d.ts            # Vite类型定义
+├── .gitignore              # Git 忽略配置文件     
+├── index.html              # HTML入口文件
+├── README.md               # 说明文档
+├── package.json            # 依赖配置
+├── package-lock.json       # 依赖版本锁定文件
+├── tsconfig.json           # TypeScript配置
+├── env.d.ts                # Vite 类型定义补充文件
+├── tsconfig.app.json       # Vue 应用专属 TypeScript 配置文件   
+├── tsconfig.node.json      # Node 工具链专属 TypeScript 配置文件         
+└── vite.config.ts          # Vite配置

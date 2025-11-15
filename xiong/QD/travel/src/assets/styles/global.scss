@@ -1,0 +1,270 @@
+// 全局样式重置
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background-color: var(--background);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// 容器样式
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding-sm);
+}
+
+// 卡片样式
+.card {
+  background-color: var(--card-background);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+// 按钮样式
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: var(--btn-radius);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+
+  &.btn-primary {
+    background-color: var(--primary);
+    color: #fff;
+
+    &:hover {
+      background-color: var(--primary);
+      opacity: 0.9;
+    }
+  }
+
+  &.btn-danger {
+    background-color: var(--error);
+    color: #fff;
+
+    &:hover {
+      background-color: var(--error);
+      opacity: 0.9;
+    }
+  }
+
+  &.btn-success {
+    background-color: var(--success);
+    color: #fff;
+
+    &:hover {
+      background-color: var(--success);
+      opacity: 0.9;
+    }
+  }
+
+  &.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+
+    &:hover {
+      background-color: var(--primary-light);
+    }
+  }
+}
+
+// 表单样式
+.form-item {
+  margin-bottom: 20px;
+
+  .form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--form-control-radius);
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+    background-color: var(--card-background);
+    color: var(--text);
+
+    &:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+    }
+
+    &.error {
+      border-color: var(--error);
+    }
+  }
+
+  .form-error {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--error);
+  }
+}
+
+// 文本溢出省略
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  box-orient: vertical;
+  overflow: hidden;
+}
+
+// 间距样式
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+.mr-10 { margin-right: 10px; }
+.ml-10 { margin-left: 10px; }
+
+// 加载中样式
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--primary);
+}
+
+// 无数据样式
+.no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-light);
+
+  .icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+}
+
+// Element Plus 组件主题适配
+.theme-dark {
+  // 调整Element Plus组件在深色主题下的样式
+  .el-button {
+    &.el-button--default {
+      background-color: var(--card-background);
+      border-color: var(--border);
+      color: var(--text);
+      
+      &:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+    }
+  }
+  
+  .el-input {
+    .el-input__inner {
+      background-color: var(--card-background);
+      border-color: var(--border);
+      color: var(--text);
+      
+      &::placeholder {
+        color: var(--text-placeholder);
+      }
+    }
+    
+    &.is-disabled .el-input__inner {
+      background-color: var(--background);
+      color: var(--text-light);
+    }
+  }
+  
+  .el-select {
+    .el-select__wrapper {
+      background-color: var(--card-background);
+      border-color: var(--border);
+      color: var(--text);
+    }
+  }
+  
+  .el-tabs {
+    .el-tabs__header {
+      border-bottom-color: var(--border);
+    }
+    
+    .el-tabs__item {
+      color: var(--text-secondary);
+      
+      &.is-active {
+        color: var(--primary);
+      }
+      
+      &:hover {
+        color: var(--primary);
+      }
+    }
+    
+    .el-tabs__nav-wrap::after {
+      background-color: var(--border);
+    }
+  }
+  
+  .el-card {
+    background-color: var(--card-background);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  
+  .el-dialog {
+    background-color: var(--card-background);
+    color: var(--text);
+    
+    .el-dialog__header {
+      border-bottom-color: var(--border);
+    }
+  }
+  
+  .el-message {
+    background-color: var(--card-background);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  
+  .el-loading-mask {
+    background-color: rgba(26, 32, 44, 0.8);
+  }
+}
